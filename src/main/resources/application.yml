@@ -1,0 +1,84 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: word2sql
+
+  # MySQL
+  datasource:
+    url: jdbc:mysql://localhost:3306/word2sql?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: admin
+    password: admin123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+
+  # Redis
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      timeout: 10000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 4
+
+  # Jackson
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+# LangChain4j 大模型配置
+# 支持 OpenAI 协议的所有API（OpenAI / 国内兼容API / Ollama本地模型）
+langchain4j:
+  model:
+    # OpenAI官方
+    # base-url: https://api.openai.com/v1
+    # api-key: sk-xxx
+    # model-name: gpt-4o
+
+    # 国内兼容API示例（DeepSeek）
+    # base-url: https://api.deepseek.com/v1
+    # api-key: sk-xxx
+    # model-name: deepseek-chat
+
+    # 本地Ollama
+#    base-url: http://localhost:11434/v1
+#    api-key: ollama
+#    model-name: qwen2.5:3b
+
+    temperature: 0.1
+    max-tokens: 4096
+    timeout: 120
+
+# 日志
+logging:
+  level:
+    root: INFO
+    com.word2sql: DEBUG
+    dev.langchain4j: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
